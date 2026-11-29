@@ -164,6 +164,26 @@
 .pub-filter button.is-active::before { background: #fff; }
 .publication-list a.is-hidden { display: none; }
 .pub-group.is-empty { display: none; }
+.partners { margin: 1.5rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.partners .label { display: block; margin-bottom: .4rem; }
+.rd-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rd-list li { display: grid; grid-template-columns: minmax(150px, .25fr) 1fr; gap: 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.rd-list .rd-date { margin: 0; grid-column: auto; }
+.rd-list li > div { display: grid; gap: .4rem; justify-items: start; }
+.rd-list strong { font: 500 clamp(1.05rem, 1.6vw, 1.25rem)/1.35 var(--serif); }
+.rd-meta { color: var(--muted); font-size: .92rem; }
+.rd-desc { margin: .1rem 0 .2rem; color: var(--ink); font-size: .98rem; line-height: 1.5; max-width: 860px; }
+.rd-more { margin-top: 0; }
+.rd-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; margin: 1.4rem 0 0; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 999px; font: 700 .75rem/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.rd-more summary::-webkit-details-marker { display: none; }
+.rd-more summary:hover { background: var(--white, #fff); }
+.rd-more .less-label { display: none; }
+.rd-more[open] .less-label { display: inline; }
+.rd-more[open] .more-label { display: none; }
+.rd-more[open] .chev { transform: rotate(180deg); }
+.rd-more[open] summary { margin-bottom: 1.4rem; }
+.rd-more .chev { transition: transform .15s ease; }
+@media (max-width: 640px) { .rd-list li { grid-template-columns: 1fr; gap: .3rem; } }
 
 .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .news-list li { display: grid; grid-template-columns: minmax(110px, .25fr) 1fr; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); align-items: baseline; }
@@ -186,7 +206,8 @@
         <li><a href="#news" data-i18n="nav.news">News</a></li>
         <li><a href="#current" data-i18n="nav.current">Research</a></li>
         <li><a href="#publications" data-i18n="nav.pubs">Publications</a></li>
-        <li><a href="#work" data-i18n="nav.work">Projects</a></li>
+        <li><a href="#rd" data-i18n="nav.rd">R&amp;D</a></li>
+        <li><a href="#work" data-i18n="nav.work">Code</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="lang" role="group" aria-label="Language">
@@ -245,11 +266,12 @@
         <div class="work-grid">
           <article class="card topic-card t1"><span class="index label"><span class="dot"></span>01</span><h3 data-i18n="topic.t1">Agent systems</h3><p data-i18n="current.t1.p">Language-model agents that reason over goals, plans, and beliefs, act through tools and delegated policies, verify outcomes, and improve from their own experience: agent harnesses, self-evolving agents, and agents that build other agents.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t1" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
           <article class="card topic-card t5"><span class="index label"><span class="dot"></span>02</span><h3 data-i18n="topic.t5">Information seeking</h3><p data-i18n="current.t5.p">Deciding well when you don&#8217;t know enough: when to ask, what to ask, and how to update beliefs from the answer. I study how language agents seek information and track what they learn in multi-turn interactions, a line I am expanding toward decision-making under uncertainty more broadly.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t5" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
-          <article class="card topic-card t2"><span class="index label"><span class="dot"></span>03</span><h3 data-i18n="topic.t2">Small language models</h3><p data-i18n="current.t2.p">Models small enough to run on the device itself: continued pre-training, distillation, and RL post-training for compact Brazilian Portuguese models that work offline.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t2" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
-          <article class="card topic-card t3"><span class="index label"><span class="dot"></span>04</span><h3 data-i18n="topic.t3">Reinforcement learning</h3><p data-i18n="current.t3.p">Learning policies from interaction: the foundations of policy-gradient methods, representation learning in visual RL, and reinforcement learning deployed in real systems.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t3" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
-          <article class="card topic-card t4"><span class="index label"><span class="dot"></span>05</span><h3 data-i18n="topic.t4">Embodied AI &amp; robotics</h3><p data-i18n="current.t4.p">Agents with bodies: LLM-based embodied planning, self-evolving embodied agents, and teleoperation, policy training, and sim-to-real transfer for humanoid robots.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t4" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
+          <article class="card topic-card t2"><span class="index label"><span class="dot"></span>03</span><h3 data-i18n="topic.t2">Small language models</h3><p data-i18n="current.t2.p">Models small enough to run on the device itself: continued pre-training, distillation, and RL post-training for compact Brazilian Portuguese models that work offline, in partnership with Positivo for education.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t2" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
+          <article class="card topic-card t3"><span class="index label"><span class="dot"></span>04</span><h3 data-i18n="topic.t3">Reinforcement learning</h3><p data-i18n="current.t3.p">Learning policies from interaction: the foundations of policy-gradient methods, representation learning in visual RL, and reinforcement learning deployed in real systems, from debt pricing (Recovery/Itaú) to travel recommendation (Bancorbrás).</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t3" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
+          <article class="card topic-card t4"><span class="index label"><span class="dot"></span>05</span><h3 data-i18n="topic.t4">Embodied AI &amp; robotics</h3><p data-i18n="current.t4.p">Agents with bodies: LLM-based embodied planning, self-evolving embodied agents, and teleoperation, policy training, and sim-to-real transfer for humanoid robots in industrial settings (WEG).</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t4" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
           <article class="card topic-card t6"><span class="index label"><span class="dot"></span>06</span><h3 data-i18n="topic.t6">Evaluation &amp; safety</h3><p data-i18n="current.t6.p">Measuring and bounding agents: benchmarks built from real user interactions, and the design and safety decisions behind LLM agents.</p><span class="card-links"><a class="card-link filter-link" href="#publications" data-filter="t6" data-i18n="current.papers">See related papers <span aria-hidden="true">↓</span></a></span></article>
         </div>
+        <p class="partners" data-i18n="current.partners"><span class="label">Industry partners</span>CEMIG (energy) · Recovery/Itaú (finance) · Bancorbrás (tourism) · WEG (industry) · Positivo (education) · HUG Labs (software) · bettrAds and Acordo Certo (marketing)</p>
       </div>
     </section>
 
@@ -294,10 +316,44 @@
       </div>
     </section>
 
+    <section class="section" id="rd" aria-labelledby="rd-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker" data-i18n="rd.kicker">R&amp;D projects</p>
+          <div><h2 id="rd-title" data-i18n="rd.heading">Funded research and development.</h2></div>
+        </div>
+        <p class="lead" data-i18n="rd.lead">Projects at CEIA, AKCIT, and UFG, many with industry partners, taking research from proof of concept to systems in production.</p>
+        <ul class="rd-list">
+            <li data-topics="t1 t2"><span class="label rd-date" data-i18n="rd.0.date">2026–</span><div><strong data-i18n="rd.0.title">Agentic AI and Autonomous Software Engineering</strong><span class="rd-meta" data-i18n="rd.0.meta">CEIA · Technical lead</span><p class="rd-desc" data-i18n="rd.0.desc">R&amp;D on reliable multi-agent systems, small language models running on compact open hardware, and autonomous AI agents for software engineering.</p><span class="pills"><span class="pill t1" data-i18n="topic.t1">Agent systems</span><span class="pill t2" data-i18n="topic.t2">Small language models</span></span></div></li>
+            <li data-topics="t4 t3"><span class="label rd-date" data-i18n="rd.1.date">2026–</span><div><strong data-i18n="rd.1.title">AKCIT-Robotics: Immersive Environments Accelerating Learning in Real Robots</strong><span class="rd-meta" data-i18n="rd.1.meta">AKCIT · Technical lead</span><p class="rd-desc" data-i18n="rd.1.desc">Immersive environments, teleoperation, and digital twins to accelerate how real robots, including humanoids, learn skills and transfer them from simulation to the real world.</p><span class="pills"><span class="pill t4" data-i18n="topic.t4">Embodied AI &amp; robotics</span><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t1"><span class="label rd-date" data-i18n="rd.2.date">2026–</span><div><strong data-i18n="rd.2.title">Agentic Corporate Intelligence: Deep Research Agents for Enterprise Knowledge Synthesis</strong><span class="rd-meta" data-i18n="rd.2.meta">CEIA · Technical lead</span><p class="rd-desc" data-i18n="rd.2.desc">Deep research agents that reason over enterprise knowledge to synthesize answers and support operational decisions.</p><span class="pills"><span class="pill t1" data-i18n="topic.t1">Agent systems</span></span></div></li>
+            <li data-topics="t2"><span class="label rd-date" data-i18n="rd.3.date">Oct 2025 – Feb 2026</span><div><strong data-i18n="rd.3.title">High-Efficiency Small Language Models for Education</strong><span class="rd-meta" data-i18n="rd.3.meta">AKCIT, with Positivo · Technical lead</span><p class="rd-desc" data-i18n="rd.3.desc">Compact Brazilian Portuguese language models that run offline on low-cost educational hardware.</p><span class="pills"><span class="pill t2" data-i18n="topic.t2">Small language models</span></span></div></li>
+            <li data-topics="t1 t4 t3"><span class="label rd-date" data-i18n="rd.4.date">Nov 2024 – Feb 2026</span><div><strong data-i18n="rd.4.title">Research and Development of Agents Capable of Planning, Acting, Cooperating, and Learning</strong><span class="rd-meta" data-i18n="rd.4.meta">CEIA · AKCIT · Technical lead</span><p class="rd-desc" data-i18n="rd.4.desc">Techniques for agents that plan across levels of abstraction, cooperate with other agents, and learn from prior experience, with applications in robotics and digital twins.</p><span class="pills"><span class="pill t1" data-i18n="topic.t1">Agent systems</span><span class="pill t4" data-i18n="topic.t4">Embodied AI &amp; robotics</span><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.5.date">Dec 2023 –</span><div><strong data-i18n="rd.5.title">EnergyGPT: Large Language Model for the Electrical Power Sector</strong><span class="rd-meta" data-i18n="rd.5.meta">CEIA, with CEMIG · Technical lead</span><p class="rd-desc" data-i18n="rd.5.desc">A large language model tailored to the Brazilian electrical power sector.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+        </ul>
+        <details class="rd-more">
+          <summary><span class="more-label" data-i18n="rd.more">See 11 more projects</span><span class="less-label" data-i18n="rd.less">See fewer projects</span><span class="chev" aria-hidden="true">↓</span></summary>
+          <ul class="rd-list">
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.6.date">Apr 2026 –</span><div><strong data-i18n="rd.6.title">Reinforcement Learning Framework for Intelligent Pricing Optimization</strong><span class="rd-meta" data-i18n="rd.6.meta">UFG, with Akad · Volunteer researcher</span><p class="rd-desc" data-i18n="rd.6.desc">Reinforcement learning for dynamic pricing of insurance products.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t1 t3"><span class="label rd-date" data-i18n="rd.7.date">Nov 2024 – Nov 2026</span><div><strong data-i18n="rd.7.title">Technologies for Integrating Conversational Agents to Handle Complex Responses via Reinforcement Learning with Human Feedback</strong><span class="rd-meta" data-i18n="rd.7.meta">CEIA, with HUG Labs</span><p class="rd-desc" data-i18n="rd.7.desc">Conversational agents for business analysis, improved with reinforcement learning from human feedback.</p><span class="pills"><span class="pill t1" data-i18n="topic.t1">Agent systems</span><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics=""><span class="label rd-date" data-i18n="rd.8.date">2023–2024</span><div><strong data-i18n="rd.8.title">Automotive Product Lifecycle Monitoring with Data Mining and AI</strong><span class="rd-meta" data-i18n="rd.8.meta">UFG</span><p class="rd-desc" data-i18n="rd.8.desc">Data mining and AI to monitor the lifecycle of automotive products.</p></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.9.date">2023–2024</span><div><strong data-i18n="rd.9.title">Validation of an Intelligent System for Digital Advertising Campaign Optimization: Public Health Case Studies</strong><span class="rd-meta" data-i18n="rd.9.meta">CEIA</span><p class="rd-desc" data-i18n="rd.9.desc">Taking a digital advertising optimization system to production and validating it in public health campaigns.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.10.date">2022–2023</span><div><strong data-i18n="rd.10.title">Intelligent Algorithms for Debt Collection</strong><span class="rd-meta" data-i18n="rd.10.meta">CEIA, with Recovery</span><p class="rd-desc" data-i18n="rd.10.desc">Intelligent models for debt collection problems.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics=""><span class="label rd-date" data-i18n="rd.11.date">2023</span><div><strong data-i18n="rd.11.title">Speech Synthesis with Emotional Expressions</strong><span class="rd-meta" data-i18n="rd.11.meta">CEIA</span><p class="rd-desc" data-i18n="rd.11.desc">Speech synthesis that conveys emotional expressions.</p></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.12.date">2022–2023</span><div><strong data-i18n="rd.12.title">Optimization of Multichannel Advertising Campaigns</strong><span class="rd-meta" data-i18n="rd.12.meta">CEIA, with bettrAds</span><p class="rd-desc" data-i18n="rd.12.desc">Optimizing advertising campaigns that run across multiple digital channels.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.13.date">2021–2023</span><div><strong data-i18n="rd.13.title">Personalization of Offers for Tourism Products</strong><span class="rd-meta" data-i18n="rd.13.meta">CEIA, with Bancorbrás</span><p class="rd-desc" data-i18n="rd.13.desc">Personalized recommendation of tourism products and offers.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.14.date">2021–2022</span><div><strong data-i18n="rd.14.title">Recommendation Systems for Personalized Digital Ad Placement</strong><span class="rd-meta" data-i18n="rd.14.meta">CEIA, with bettrAds</span><p class="rd-desc" data-i18n="rd.14.desc">Recommendation systems to personalize digital ad placement.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics="t3"><span class="label rd-date" data-i18n="rd.15.date">2020–2021</span><div><strong data-i18n="rd.15.title">Artificial Intelligence for Personalizing Debt Collection</strong><span class="rd-meta" data-i18n="rd.15.meta">CEIA, with Acordo Certo</span><p class="rd-desc" data-i18n="rd.15.desc">AI to personalize the debt collection process.</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span></div></li>
+            <li data-topics=""><span class="label rd-date" data-i18n="rd.16.date">2019–2020</span><div><strong data-i18n="rd.16.title">Big Data and AI Platform for Mapping Vulnerabilities in Energy Distribution</strong><span class="rd-meta" data-i18n="rd.16.meta">CEIA, with COPEL</span><p class="rd-desc" data-i18n="rd.16.desc">A big data and AI platform to map vulnerabilities in energy distribution networks.</p></div></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="shell">
         <div class="section-head">
-          <p class="kicker" data-i18n="work.kicker">Projects</p>
+          <p class="kicker" data-i18n="work.kicker">Code</p>
           <div><h2 id="work-title" data-i18n="work.title">Projects, code, and benchmarks.</h2></div>
         </div>
         <div class="work-block">
@@ -312,7 +368,7 @@
             <article class="project"><a class="thumb-link" href="https://github.com/dlb-rl/pulse-rl" target="_blank" rel="noopener noreferrer"><img class="thumb" src="assets/pulserl.webp" alt="PulseRL" loading="lazy"></a><p class="label" data-i18n="work.p15.label">2021 · Offline RL</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span><h3 data-i18n="work.p15.title">PulseRL</h3><p data-i18n="work.p15.desc">Offline reinforcement learning for digital marketing systems via Conservative Q-Learning.</p><a class="text-link" href="https://github.com/dlb-rl/pulse-rl" target="_blank" rel="noopener noreferrer" data-i18n="work.p15.link">View on GitHub <span aria-hidden="true">↗</span></a></article>
             <article class="project"><a class="thumb-link" href="https://github.com/bryanoliveira/soccer-twos-env" target="_blank" rel="noopener noreferrer"><img class="thumb" src="assets/soccer.webp" alt="Multiagent Soccer Environment" loading="lazy"></a><p class="label" data-i18n="work.p2.label">2021 · Reinforcement learning</p><span class="pills"><span class="pill t3" data-i18n="topic.t3">Reinforcement learning</span></span><h3 data-i18n="work.p2.title">Multiagent Soccer Environment</h3><p data-i18n="work.p2.desc">A pre-compiled Soccer-Twos environment with multi-agent Gym-compatible wrappers, built on Unity ML-Agents.</p><a class="text-link" href="https://github.com/bryanoliveira/soccer-twos-env" target="_blank" rel="noopener noreferrer" data-i18n="work.p2.link">View on GitHub <span aria-hidden="true">↗</span></a></article>
             <article class="project"><a class="thumb-link" href="https://github.com/bryanoliveira/cellular-automata" target="_blank" rel="noopener noreferrer"><img class="thumb" src="assets/cellular.webp" alt="Cellular Automata Framework" loading="lazy"></a><p class="label" data-i18n="work.p3.label">2021 · Parallel computing</p><h3 data-i18n="work.p3.title">Cellular Automata Framework</h3><p data-i18n="work.p3.desc">A cellular automata program built with C++, OpenGL, CUDA, and OpenMP.</p><a class="text-link" href="https://github.com/bryanoliveira/cellular-automata" target="_blank" rel="noopener noreferrer" data-i18n="work.p3.link">View on GitHub <span aria-hidden="true">↗</span></a></article>
-            <article class="project"><a class="thumb-link" href="https://github.com/bryanoliveira/PY-VSSS-INF" target="_blank" rel="noopener noreferrer"><img class="thumb" src="assets/vsss.webp" alt="IEEE VSSS Team" loading="lazy"></a><p class="label" data-i18n="work.p7.label">2018 · Robotics</p><span class="pills"><span class="pill t4" data-i18n="topic.t4">Embodied AI &amp; robotics</span></span><h3 data-i18n="work.p7.title">IEEE VSSS Team</h3><p data-i18n="work.p7.desc">Computer vision, navigation, control, and coordination software for the Latin-American Robotics Competition.</p><a class="text-link" href="https://github.com/bryanoliveira/PY-VSSS-INF" target="_blank" rel="noopener noreferrer" data-i18n="work.p7.link">View on GitHub <span aria-hidden="true">↗</span></a></article>
+            <article class="project"><a class="thumb-link" href="https://github.com/bryanoliveira/PY-VSSS-INF" target="_blank" rel="noopener noreferrer"><img class="thumb" src="assets/vsss.webp" alt="IEEE VSSS Team" loading="lazy"></a><p class="label" data-i18n="work.p7.label">2018 · Robotics</p><span class="pills"><span class="pill t4" data-i18n="topic.t4">Embodied AI &amp; robotics</span></span><h3 data-i18n="work.p7.title">IEEE VSSS Team</h3><p data-i18n="work.p7.desc">Computer vision, navigation, control, and coordination software for the Latin American Robotics Competition (4th place in IEEE VSSS at LARC 2017; Pequi Mecânico won another category).</p><a class="text-link" href="https://github.com/bryanoliveira/PY-VSSS-INF" target="_blank" rel="noopener noreferrer" data-i18n="work.p7.link">View on GitHub <span aria-hidden="true">↗</span></a></article>
           </div>
         </div>
       </div>
@@ -382,7 +438,7 @@
       "meta.ogdescription": "Pesquisador Principal e doutorando em Ciência da Computação na UFG, construindo agentes que continuam aprendendo onde trabalham.",
       "nav.skip": "Pular para o conteúdo",
       "nav.current": "Pesquisa",
-      "nav.work": "Projetos",
+      "nav.work": "Código",
       "nav.mission": "Missão",
       "nav.contact": "Contato",
       "hero.kicker": "Pesquisador Principal · Doutorando",
@@ -401,12 +457,12 @@
       "current.t1.title": "Humanoides Autônomos",
       "current.t1.p": "Agentes baseados em modelos de linguagem que raciocinam sobre objetivos, planos e crenças, agem por meio de ferramentas e políticas delegadas, verificam resultados e melhoram com a própria experiência: harnesses de agentes, agentes autoevolutivos e agentes que constroem outros agentes.",
       "current.t2.title": "Métodos de Policy Gradient",
-      "current.t2.p": "Modelos pequenos o bastante para rodar no próprio dispositivo: pré-treinamento continuado, destilação e pós-treinamento com RL para modelos compactos em português brasileiro que funcionam offline.",
+      "current.t2.p": "Modelos pequenos o bastante para rodar no próprio dispositivo: pré-treinamento continuado, destilação e pós-treinamento com RL para modelos compactos em português brasileiro que funcionam offline, em parceria com a Positivo para educação.",
       "current.t2.link": "arXiv <span aria-hidden=\"true\">↗</span>",
       "current.t3.title": "Agentes Encarnados",
-      "current.t3.p": "Aprender políticas a partir da interação: os fundamentos de métodos de gradiente de política, aprendizado de representações em RL visual e aprendizado por reforço implantado em sistemas reais.",
+      "current.t3.p": "Aprender políticas a partir da interação: os fundamentos de métodos de gradiente de política, aprendizado de representações em RL visual e aprendizado por reforço implantado em sistemas reais, da precificação de dívidas (Recovery/Itaú) à recomendação de viagens (Bancorbrás).",
       "current.t4.title": "Agentes de Busca de Informação",
-      "current.t4.p": "Agentes com corpo: planejamento corporificado baseado em LLMs, agentes corporificados autoevolutivos, e teleoperação, treinamento de políticas e transferência sim-to-real para robôs humanoides.",
+      "current.t4.p": "Agentes com corpo: planejamento corporificado baseado em LLMs, agentes corporificados autoevolutivos, e teleoperação, treinamento de políticas e transferência sim-to-real para robôs humanoides em ambientes industriais (WEG).",
       "current.t4.link": "arXiv <span aria-hidden=\"true\">↗</span>",
       "current.t5.title": "Modelos de Linguagem Pequenos",
       "current.t5.p": "Decidir bem quando não se sabe o suficiente: quando perguntar, o que perguntar e como atualizar crenças a partir da resposta. Estudo como agentes de linguagem buscam informação e acompanham o que aprendem em interações multiturno, uma linha que estou expandindo para tomada de decisão sob incerteza de forma mais ampla.",
@@ -425,7 +481,7 @@
       "current.t10.p": "RL e modelos generativos para geração de anúncios multi-canal e otimização de campanhas (bettrAds).",
       "current.t11.title": "RL Offline para Marketing Digital",
       "current.t11.p": "Conservative Q-Learning para marketing personalizado (Acordo Certo).",
-      "work.kicker": "Projetos",
+      "work.kicker": "Código",
       "work.title": "Projetos, código e benchmarks.",
       "work.research": "Pesquisa",
       "work.research.lead": "Minha pesquisa abrange Aprendizado Profundo por Reforço, aprendizado de representações, modelos de mundo e decisão autônoma.",
@@ -474,7 +530,7 @@
       "work.p3.link": "Ver no GitHub <span aria-hidden=\"true\">↗</span>",
       "work.p7.label": "2018 · Robótica",
       "work.p7.title": "Time IEEE VSSS",
-      "work.p7.desc": "Software de visão computacional, navegação, controle e coordenação para a Competição Latino-Americana de Robótica.",
+      "work.p7.desc": "Software de visão computacional, navegação, controle e coordenação para a Latin American Robotics Competition (4º lugar na IEEE VSSS na LARC 2017; o Pequi Mecânico venceu outra categoria).",
       "work.p7.link": "Ver no GitHub <span aria-hidden=\"true\">↗</span>",
       "work.p9.label": "2026 · Busca de informação",
       "work.p9.title": "InfoGainme",
@@ -545,7 +601,82 @@
       "topic.t5": "Busca de informação",
       "topic.t6": "Avaliação e segurança",
       "current.papers": "Ver artigos relacionados <span aria-hidden=\"true\">↓</span>",
-      "pubs.all": "Todos"
+      "pubs.all": "Todos",
+      "nav.rd": "P&amp;D",
+      "rd.kicker": "Projetos de P&amp;D",
+      "rd.heading": "Pesquisa e desenvolvimento financiados.",
+      "rd.more": "Ver mais 11 projetos",
+      "rd.less": "Ver menos projetos",
+      "rd.lead": "Projetos no CEIA, no AKCIT e na UFG, muitos com parceiros da indústria, levando pesquisa da prova de conceito a sistemas em produção.",
+      "current.partners": "<span class=\"label\">Parceiros da indústria</span>CEMIG (energia) · Recovery/Itaú (finanças) · Bancorbrás (turismo) · WEG (indústria) · Positivo (educação) · HUG Labs (software) · bettrAds e Acordo Certo (marketing)",
+      "rd.0.date": "2026–",
+      "rd.0.title": "IA Agêntica e Engenharia de Software Autônoma",
+      "rd.0.meta": "CEIA · Líder técnico",
+      "rd.0.desc": "P&amp;D em sistemas multiagentes confiáveis, modelos de linguagem pequenos rodando em hardware aberto e compacto, e agentes autônomos de IA para engenharia de software.",
+      "rd.1.date": "2026–",
+      "rd.1.title": "AKCIT-Robotics: Ambientes Imersivos Acelerando Aprendizado em Robôs Reais",
+      "rd.1.meta": "AKCIT · Líder técnico",
+      "rd.1.desc": "Ambientes imersivos, teleoperação e gêmeos digitais para acelerar como robôs reais, incluindo humanoides, aprendem habilidades e as transferem da simulação para o mundo real.",
+      "rd.2.date": "2026–",
+      "rd.2.title": "Inteligência Corporativa Agêntica: Agentes de Pesquisa Profunda para Síntese de Conhecimento Empresarial",
+      "rd.2.meta": "CEIA · Líder técnico",
+      "rd.2.desc": "Agentes de pesquisa profunda que raciocinam sobre o conhecimento de uma empresa para sintetizar respostas e apoiar decisões operacionais.",
+      "rd.3.date": "out/2025 – fev/2026",
+      "rd.3.title": "Modelos de Linguagem Pequenos de Alta Eficiência para Educação",
+      "rd.3.meta": "AKCIT, com a Positivo · Líder técnico",
+      "rd.3.desc": "Modelos de linguagem compactos em português brasileiro que rodam offline em hardware educacional de baixo custo.",
+      "rd.4.date": "nov/2024 – fev/2026",
+      "rd.4.title": "Pesquisa e Desenvolvimento de Agentes Capazes de Planejar, Agir, Cooperar e Aprender",
+      "rd.4.meta": "CEIA · AKCIT · Líder técnico",
+      "rd.4.desc": "Técnicas para agentes que planejam em vários níveis de abstração, cooperam com outros agentes e aprendem com experiências anteriores, com aplicações em robótica e gêmeos digitais.",
+      "rd.5.date": "dez/2023 –",
+      "rd.5.title": "EnergyGPT: Modelo de Linguagem de Grande Porte para o Setor Elétrico",
+      "rd.5.meta": "CEIA, com a CEMIG · Líder técnico",
+      "rd.5.desc": "Um modelo de linguagem de grande porte voltado ao setor elétrico brasileiro.",
+      "rd.6.date": "abr/2026 –",
+      "rd.6.title": "Framework de Aprendizado por Reforço para Otimização Inteligente de Precificação",
+      "rd.6.meta": "UFG, com a Akad · Pesquisador voluntário",
+      "rd.6.desc": "Aprendizado por reforço para precificação dinâmica de produtos de seguro.",
+      "rd.7.date": "nov/2024 – nov/2026",
+      "rd.7.title": "Tecnologias para Integração de Agentes Conversacionais no Tratamento de Respostas Complexas via Aprendizado por Reforço com Feedback Humano",
+      "rd.7.meta": "CEIA, com a HUG Labs",
+      "rd.7.desc": "Agentes conversacionais para análise de negócios, aprimorados com aprendizado por reforço a partir de feedback humano.",
+      "rd.8.date": "2023–2024",
+      "rd.8.title": "Monitoramento do Ciclo de Vida de Produtos Automotivos com Mineração de Dados e IA",
+      "rd.8.meta": "UFG",
+      "rd.8.desc": "Mineração de dados e IA para monitorar o ciclo de vida de produtos automotivos.",
+      "rd.9.date": "2023–2024",
+      "rd.9.title": "Validação de um Software Inteligente para Otimização de Campanhas Publicitárias Digitais: Estudos de Caso em Saúde",
+      "rd.9.meta": "CEIA",
+      "rd.9.desc": "Levar um sistema de otimização de publicidade digital à produção e validá-lo em campanhas de saúde pública.",
+      "rd.10.date": "2022–2023",
+      "rd.10.title": "Algoritmos Inteligentes para Recuperação de Créditos",
+      "rd.10.meta": "CEIA, com a Recovery",
+      "rd.10.desc": "Modelos inteligentes para problemas de recuperação de créditos.",
+      "rd.11.date": "2023",
+      "rd.11.title": "Síntese de Voz com Expressões Emocionais",
+      "rd.11.meta": "CEIA",
+      "rd.11.desc": "Síntese de voz capaz de transmitir expressões emocionais.",
+      "rd.12.date": "2022–2023",
+      "rd.12.title": "Otimização de Campanhas Publicitárias Multicanais",
+      "rd.12.meta": "CEIA, com a bettrAds",
+      "rd.12.desc": "Otimização de campanhas publicitárias veiculadas em múltiplos canais digitais.",
+      "rd.13.date": "2021–2023",
+      "rd.13.title": "Personalização de Ofertas para Produtos Turísticos",
+      "rd.13.meta": "CEIA, com a Bancorbrás",
+      "rd.13.desc": "Recomendação personalizada de produtos e ofertas de turismo.",
+      "rd.14.date": "2021–2022",
+      "rd.14.title": "Sistemas de Recomendação para Personalização de Veiculação de Anúncios Digitais",
+      "rd.14.meta": "CEIA, com a bettrAds",
+      "rd.14.desc": "Sistemas de recomendação para personalizar a veiculação de anúncios digitais.",
+      "rd.15.date": "2020–2021",
+      "rd.15.title": "Inteligência Artificial na Personalização do Processo de Cobrança de Débitos",
+      "rd.15.meta": "CEIA, com a Acordo Certo",
+      "rd.15.desc": "IA para personalizar o processo de cobrança de débitos.",
+      "rd.16.date": "2019–2020",
+      "rd.16.title": "Plataforma de Big Data e IA para Mapeamento de Vulnerabilidades na Distribuição de Energia",
+      "rd.16.meta": "CEIA, com a COPEL",
+      "rd.16.desc": "Uma plataforma de big data e IA para mapear vulnerabilidades em redes de distribuição de energia."
     };
 
     var nodes = document.querySelectorAll("[data-i18n], [data-i18n-href]");
